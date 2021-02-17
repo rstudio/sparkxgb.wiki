@@ -1,23 +1,25 @@
-`# First please ensure your local copy of sparklyr is up-to-date as this build`
-`# process requires an up-to-date version of sparklyr for supporting Spark 3.0+`
-`Rscript -e 'remotes::install_github("sparklyr/sparklyr")' `
+```
+# First please ensure your local copy of sparklyr is up-to-date as this build
+# process requires an up-to-date version of sparklyr for supporting Spark 3.0+
+Rscript -e 'remotes::install_github("sparklyr/sparklyr")'
 
-`# set your fork of the sparkxgb repo to be the current working directory`
-`cd sparkxgb`
+# set your fork of the sparkxgb repo to be the current working directory
+cd sparkxgb
 
-`mkdir -p internal/xgboost4j-spark`
-`cd internal/xgboost4j-spark`
+mkdir -p internal/xgboost4j-spark
+cd internal/xgboost4j-spark
 
-`# download the most recent release of xgboost4j`
-`wget https://repo1.maven.org/maven2/ml/dmlc/xgboost4j-spark_2.12/<version>/xgboost4j-spark_2.12-<version>.jar`
+# download the most recent release of xgboost4j
+wget https://repo1.maven.org/maven2/ml/dmlc/xgboost4j-spark_2.12/<version>/xgboost4j-spark_2.12-<version>.jar
 
-`cd -`
-`# back to the root of your sparkxgb repo and run the build script`
-`Rscript configure.R`
+cd -
+# back to the root of your sparkxgb repo and run the build script
+Rscript configure.R
 
-`# IMPORTANT: now one must update the R/dependencies.R file to ensure `packages = "ml.dmlc:xgboost4j-spark:<version>"` is present, where `<versoin>` is the version number of the latest release of xgboost4j-spark`
+# IMPORTANT: now one must update the R/dependencies.R file to ensure packages = "ml.dmlc:xgboost4j-spark:<version>" is present, where <versoin> is the version number of the latest release of xgboost4j-spark
 
-`# update local copy of sparkxgb with changes from above and run test cases`
-`Rscript -e 'install.packages(".", repo = NULL)`
-`cd tests`
-`NOT_CRAN='true' Rscript testthat.R`
+# update local copy of sparkxgb with changes from above and run test cases
+Rscript -e 'install.packages(".", repo = NULL)
+cd tests
+NOT_CRAN='true' Rscript testthat.R
+```
