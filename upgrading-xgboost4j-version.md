@@ -16,7 +16,10 @@ cd -
 # back to the root of your sparkxgb repo and run the build script
 Rscript configure.R
 
-# IMPORTANT: now one must update the R/dependencies.R file to ensure packages = "ml.dmlc:xgboost4j-spark_2.12:<version>" is present for any distribution of Apache Spark built with Scala 2.12, where <versoin> is the version number of the latest release of xgboost4j-spark (also built with Scala 2.12 and therefore will not be compatible with previous releases of Apache Spark built with Scala 2.11)
+# IMPORTANT: now one must update the R/dependencies.R file to ensure packages = "ml.dmlc:xgboost4j-spark_2.12:<version>"
+# is present for any distribution of Apache Spark built with Scala 2.12, where <versoin> is the version number of
+# the latest release of xgboost4j-spark (also built with Scala 2.12 and therefore will not be compatible with previous
+# releases of Apache Spark built with Scala 2.11)
 
 # update local copy of sparkxgb with changes from above and run test cases
 Rscript -e 'install.packages(".", repo = NULL)
