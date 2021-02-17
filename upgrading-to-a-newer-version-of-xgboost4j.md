@@ -24,7 +24,7 @@ Rscript configure.R
 # update local copy of sparkxgb with changes from above and run test cases
 Rscript -e 'install.packages(".", repo = NULL)
 cd tests
-# all test cases should pass with old versions and more recent versions of Spark
+# all test cases should pass with the most recent versions of Spark 2.x and Spark 3.x
 NOT_CRAN='true' SPARK_VERSION='3.0.0' Rscript testthat.R
-NOT_CRAN='true' SPARK_VERSION='2.3.0' Rscript testthat.R
+NOT_CRAN='true' SPARK_VERSION='2.4.4' Rscript testthat.R
 ```
